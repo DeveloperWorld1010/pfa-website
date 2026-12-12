@@ -13,6 +13,12 @@ INITIATIVES = [
     ("labourers", "Deploy Labourers", "Sending and supporting dedicated workers who serve communities on the ground where practical help is needed.", "projects", "deploy-labourers", "Deploy Labourers", "bi-tools"),
 ]
 
+MOBILE_HERO_IMAGES = {
+    "pfa-hero-children-community": "assets/images/hero/mobile-image_one.jpg",
+    "pfa-hero-education": "assets/images/hero/mobile-image_two.jpg",
+    "pfa-hero-community": "assets/images/hero/mobile-image_three.jpg",
+}
+
 
 def hero_slide(idx, h, p, ctas, title_tag, slug, ph_label):
     real = None
@@ -20,7 +26,12 @@ def hero_slide(idx, h, p, ctas, title_tag, slug, ph_label):
     real = _find_real("hero", slug)
     from lib import _register
     _register("hero", slug, ph_label, 1920, 850, "Full-width hero background; keep the left 55% calm for text", CUR["page"])
-    img = f'<img src="{IMG_SRC(real)}" alt="" width="1920" height="850"{"" if idx == 0 else " loading=\"lazy\""}>' if real else f'<div class="hero-ph"><span><b>[IMAGE: {ph_label}</b> | 1920 × 850]</span><span>Replace: assets/images/hero/{slug}.jpg</span></div>'
+    if real:
+        mobile = MOBILE_HERO_IMAGES.get(slug)
+        source = f'<source media="(max-width: 767.98px)" srcset="{R(mobile)}">' if mobile else ""
+        img = f'<picture>{source}<img src="{IMG_SRC(real)}" alt="" width="2200" height="1465"{"" if idx == 0 else " loading=\"lazy\""}></picture>'
+    else:
+        img = f'<div class="hero-ph"><span><b>[IMAGE: {ph_label}</b> | 1920 × 850]</span><span>Replace: assets/images/hero/{slug}.jpg</span></div>'
     cls = "" if idx == 0 else f" alt{idx - 1}"
     btn = "".join(f'<a class="btn {c} btn-lg btn-shine" href="{u}">{t}</a>' for c, u, t in ctas)
     tag = f'<{title_tag} class="{"hero-title" if title_tag != "h1" else ""} reveal d1">{h}</{title_tag}>'

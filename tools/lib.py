@@ -108,9 +108,9 @@ IMAGE_ALIASES = {
     "gifts/warm-clothing": "https://commons.wikimedia.org/wiki/Special:FilePath/Distribution_of_blankets.jpg?width=1200",
     "gifts/hygiene-and-health-kit": "https://commons.wikimedia.org/wiki/Special:FilePath/An_Oxfam_hygiene_kit_(7550591314).jpg?width=1200",
     "gifts/play-and-sports-kit": "https://commons.wikimedia.org/wiki/Special:FilePath/Football_in_India.jpg?width=1200",
-    "hero/pfa-hero-children-community": PFA_IMAGE_BASE + "home3.jpg",
-    "hero/pfa-hero-education": PFA_IMAGE_BASE + "home2.jpg",
-    "hero/pfa-hero-community": PFA_IMAGE_BASE + "home1.jpg",
+    "hero/pfa-hero-children-community": "hero/image_one.jpg",
+    "hero/pfa-hero-education": "hero/image_two.jpg",
+    "hero/pfa-hero-community": "hero/image_three.jpg",
     "hero/cta-support": PFA_IMAGE_BASE + "home3.jpg",
 }
 

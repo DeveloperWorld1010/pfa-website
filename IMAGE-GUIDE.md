@@ -1,6 +1,6 @@
 # PFA image guide
 
-Image slots use matching local assets first, then the image-source mappings in `tools/lib.py`. PFA-hosted photos are loaded directly from pfaasia.org; Commons images are loaded from their credited source pages. All 100 image slots are listed below. Portraits for the staff, team and advisory pages still need verified PFA source files. To replace a placeholder, save the photo using the **exact file name** below (jpg, webp or png), then run `python3 tools/build.py`.
+Image slots use matching local assets first, then the image-source mappings in `tools/lib.py`. PFA-hosted photos are loaded directly from pfaasia.org; Commons images are loaded from their credited source pages. All 100 image slots are listed below. Portraits for the staff, team and advisory pages still need verified PFA source files. The homepage hero uses separate 1170 × 2080 mobile crops in `assets/images/hero/mobile-image_one.jpg`, `mobile-image_two.jpg` and `mobile-image_three.jpg`; its original 2200 × 1465 desktop photos are kept intact. To replace a placeholder, save the photo using the **exact file name** below (jpg, webp or png), then run `python3 tools/build.py`.
 
 Export at the stated size (or 2× for sharp screens), compress to WebP/JPEG under ~250 KB, and keep faces away from the edges because images are cropped with `object-fit: cover`.
 
