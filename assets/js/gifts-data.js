@@ -6,7 +6,8 @@ window.PFA_GIFTS = [
     "icon": "bi-backpack2",
     "short": "Notebooks, stationery and learning essentials for a child at school.",
     "long": "A gift towards the everyday learning materials a child needs in the classroom: notebooks, pens, pencils and other stationery. Exact contents will be confirmed by PFA.",
-    "price": null
+    "price": null,
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/School_Supplies.jpg?width=1200"
   },
   {
     "slug": "school-bag-and-supplies",
@@ -14,7 +15,8 @@ window.PFA_GIFTS = [
     "icon": "bi-bag-heart",
     "short": "Help a child start the school year prepared and confident.",
     "long": "Support a child with a school bag and supplies so they can attend class prepared. Contents and sizes will be confirmed by PFA.",
-    "price": null
+    "price": null,
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/School_bags.jpg?width=1200"
   },
   {
     "slug": "nutritious-meals",
@@ -22,7 +24,8 @@ window.PFA_GIFTS = [
     "icon": "bi-cup-hot",
     "short": "Contribute towards healthy meals for children in PFA programmes.",
     "long": "A gift that supports healthy meals for children in daycare and care programmes. How gifts are applied will be confirmed by PFA.",
-    "price": null
+    "price": null,
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rice.jpeg?width=1200"
   },
   {
     "slug": "warm-clothing",
@@ -30,7 +33,8 @@ window.PFA_GIFTS = [
     "icon": "bi-snow2",
     "short": "Comfortable clothing and blankets for children and families in need.",
     "long": "Provide clothing and blankets for children and families. Distribution details will be confirmed by PFA.",
-    "price": null
+    "price": null,
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Distribution_of_blankets.jpg?width=1200"
   },
   {
     "slug": "hygiene-and-health-kit",
@@ -38,7 +42,8 @@ window.PFA_GIFTS = [
     "icon": "bi-heart-pulse",
     "short": "Basic hygiene essentials that support health and dignity.",
     "long": "A gift of everyday hygiene essentials such as soap and toothbrushes. Contents will be confirmed by PFA.",
-    "price": null
+    "price": null,
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/An_Oxfam_hygiene_kit_(7550591314).jpg?width=1200"
   },
   {
     "slug": "play-and-sports-kit",
@@ -46,6 +51,7 @@ window.PFA_GIFTS = [
     "icon": "bi-trophy",
     "short": "Games and sports equipment that bring joy, teamwork and activity.",
     "long": "Support play and sport in children's programmes with games and equipment. Contents will be confirmed by PFA.",
-    "price": null
+    "price": null,
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Football_in_India.jpg?width=1200"
   }
 ];

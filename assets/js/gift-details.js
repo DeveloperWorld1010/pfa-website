@@ -6,6 +6,7 @@
   var g = gifts.filter(function (x) { return x.slug === slug; })[0] || gifts[0];
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
   function ph(x, big) {
+    if (x.image) return '<div class="media" style="--ph-ratio:1/1"><img src="' + esc(x.image) + '" alt="' + esc(x.title) + ' – illustrative gift photo" width="600" height="600" loading="lazy" decoding="async"></div>';
     return '<div class="img-ph' + (big ? '' : ' ph-sm') + '" style="--ph-ratio:1/1" role="img" aria-label="Image placeholder: ' + esc(x.title) + ', 600 by 600 pixels"><i class="bi ' + x.icon + ' ph-icon" aria-hidden="true"></i><span class="ph-title">[IMAGE: ' + esc(x.title) + ' – Gift Catalog Product]</span><span class="ph-size">600 × 600</span><span class="ph-purpose">Square product photo for this gift</span></div>';
   }
   document.title = g.title + ' | Gift Catalog | Passion For Asia';

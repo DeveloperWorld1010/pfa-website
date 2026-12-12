@@ -20,7 +20,7 @@ open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDis
 
 # image guide for the content team
 rows = sorted(IMAGES.values(), key=lambda e: (e["folder"], e["slug"]))
-md = ["# PFA image guide", "", "Every grey dashed placeholder on the site is listed here. To replace one, save the photo using the **exact file name** below (jpg, webp or png), then run `python3 tools/build.py`. The placeholder is swapped for a lazy-loaded `<img>` automatically.", "",
+md = ["# PFA image guide", "", f"Image slots use matching local assets first, then the image-source mappings in `tools/lib.py`. PFA-hosted photos are loaded directly from pfaasia.org; Commons images are loaded from their credited source pages. All {len(IMAGES)} image slots are listed below. Portraits for the staff, team and advisory pages still need verified PFA source files. To replace a placeholder, save the photo using the **exact file name** below (jpg, webp or png), then run `python3 tools/build.py`.", "",
       "Export at the stated size (or 2× for sharp screens), compress to WebP/JPEG under ~250 KB, and keep faces away from the edges because images are cropped with `object-fit: cover`.", "",
       "| File to add | Title | Size (px) | Purpose | Used on |", "|---|---|---|---|---|"]
 for e in rows:

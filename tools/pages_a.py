@@ -1,8 +1,8 @@
 """Homepage, About and Get Involved pages."""
 from lib import *
 
-MISSION = "To show practical compassion to children, families and communities by creating opportunities through education, care and development, and by connecting caring people with those who need support."
-VISION = "A future where every child and community can learn, grow and flourish with dignity and hope."
+MISSION = "To equip and empower people in underserved regions of Asia through training, sending and community-development initiatives rooted in the transformative power of the Gospel."
+VISION = "PFA’s current website does not publish a separate vision statement. Please contact PFA for its approved wording."
 
 INITIATIVES = [
     ("children-education", "Children Education", "Helping children access learning, school essentials and encouragement so education can open doors for their future.", "children", "children-education", "Children Education Initiative", "bi-mortarboard"),
@@ -20,7 +20,7 @@ def hero_slide(idx, h, p, ctas, title_tag, slug, ph_label):
     real = _find_real("hero", slug)
     from lib import _register
     _register("hero", slug, ph_label, 1920, 850, "Full-width hero background; keep the left 55% calm for text", CUR["page"])
-    img = f'<img src="{R(real)}" alt="" width="1920" height="850"{"" if idx == 0 else " loading=\"lazy\""}>' if real else f'<div class="hero-ph"><span><b>[IMAGE: {ph_label}</b> | 1920 × 850]</span><span>Replace: assets/images/hero/{slug}.jpg</span></div>'
+    img = f'<img src="{IMG_SRC(real)}" alt="" width="1920" height="850"{"" if idx == 0 else " loading=\"lazy\""}>' if real else f'<div class="hero-ph"><span><b>[IMAGE: {ph_label}</b> | 1920 × 850]</span><span>Replace: assets/images/hero/{slug}.jpg</span></div>'
     cls = "" if idx == 0 else f" alt{idx - 1}"
     btn = "".join(f'<a class="btn {c} btn-lg btn-shine" href="{u}">{t}</a>' for c, u, t in ctas)
     tag = f'<{title_tag} class="{"hero-title" if title_tag != "h1" else ""} reveal d1">{h}</{title_tag}>'
@@ -97,7 +97,7 @@ def home():
         real = _find_real("projects", slug)
         inner = ph("projects", slug, t, w, h, f"Gallery photo: {t}", "bi-images", cls="ph-sm")
         if real:
-            gitems += f'<a class="g-item{" wide" if wide else ""} glightbox" href="{R(real)}" data-gallery="pfa" data-title="{t}">{inner}<span class="g-cap">{t}</span></a>'
+            gitems += f'<a class="g-item{" wide" if wide else ""} glightbox" href="{IMG_SRC(real)}" data-gallery="pfa" data-title="{t}">{inner}<span class="g-cap">{t}</span></a>'
         else:
             gitems += f'<div class="g-item{" wide" if wide else ""}">{inner}<span class="g-cap">{t}</span></div>'
     act = [("bi-balloon", "Children’s Activities", "Play, learning and creativity that help children grow."), ("bi-people", "Community Engagement", "Bringing neighbours, supporters and partners together."), ("bi-mortarboard", "Educational Initiatives", "Learning support that builds confidence and skills.")]
@@ -159,11 +159,11 @@ def about_pages():
 <div class="col-lg-5" data-aos="fade-left">{media("about", "about-pfa-organization", "About PFA – Organization Photo", 700, 800, "Portrait photo of the PFA team or a community moment", "bi-people")}</div></div></div></section>
 <section class="section bg-light-pfa"><div class="container"><div class="row g-5 align-items-center"><div class="col-lg-6" data-aos="fade-right"><span class="eyebrow">Organisation Details</span><h2 class="section-title">Verified Information</h2><p class="text-muted-pfa">Supporters trust organisations that are open about who they are. PFA will publish its verified legal and registration details here.</p></div>
 <div class="col-lg-6" data-aos="fade-left"><div class="form-card"><dl class="row mb-0 gy-3">
-<dt class="col-sm-5">Registered name</dt><dd class="col-sm-7"><span class="placeholder-note">[To be added]</span></dd>
+<dt class="col-sm-5">Published name</dt><dd class="col-sm-7">Passion For Asia (PFA)</dd>
 <dt class="col-sm-5">Registration number</dt><dd class="col-sm-7"><span class="placeholder-note">[To be added]</span></dd>
 <dt class="col-sm-5">Year established</dt><dd class="col-sm-7"><span class="placeholder-note">[To be added]</span></dd>
-<dt class="col-sm-5">Registered address</dt><dd class="col-sm-7"><span class="placeholder-note">[To be added]</span></dd>
-<dt class="col-sm-5">Tax-exemption status</dt><dd class="col-sm-7"><span class="placeholder-note">[To be confirmed]</span></dd></dl></div></div></div></div></section>
+<dt class="col-sm-5">Mailing address</dt><dd class="col-sm-7">PO Box 108 N Maple Rd, Saline, Michigan 48176, USA</dd>
+<dt class="col-sm-5">Tax-exemption status</dt><dd class="col-sm-7">501(c)(3) tax-exempt organization <span class="small text-muted-pfa">(as stated on PFA’s website)</span></dd></dl></div></div></div></div></section>
 <section class="section"><div class="container">{section_head("Explore", "Learn More About PFA")}<div class="row g-4 mt-3">{info_card("bi-heart", "Why PFA", "What drives our work.", L("why-pfa"), "Read more")}{info_card("bi-bullseye", "Mission &amp; Vision", "Our purpose and our hope.", L("mission-vision"), "Read more", 100)}{info_card("bi-person-hearts", "Our Team", "The people behind PFA.", L("our-team"), "Meet the team", 200)}</div></div></section>'''
     body += cta_band()
     page("about-pfa", "About PFA | Passion For Asia NGO", "Learn about Passion For Asia (PFA), an NGO working through compassion, education and community development to support children and families.", body, "about", crumbs=c)
@@ -172,10 +172,10 @@ def about_pages():
     c = [("Home", "home"), ("About", None), ("Mission &amp; Vision", "mission-vision")]
     body = banner("Mission &amp; Vision", "Why we exist and the future we are working towards.", c, "banner-red") + f'''
 <section class="section"><div class="container"><div class="row g-4 g-lg-5 align-items-stretch"><div class="col-lg-6" data-aos="fade-right"><div class="mv-card mission h-100"><i class="bi bi-bullseye mv-icon"></i><h2 class="h2">Our Mission</h2><p class="fs-5 mb-3">{MISSION}</p>{check_list(["Education and learning", "Care for vulnerable children", "Community development", "Connecting people who care"]).replace('class="check-list"', 'class="check-list" style="color:#fff"')}</div></div>
-<div class="col-lg-6" data-aos="fade-left"><div class="mv-card vision h-100"><i class="bi bi-eye mv-icon"></i><h2 class="h2">Our Vision</h2><p class="fs-5 text-muted-pfa mb-3">{VISION}</p>{check_list(["Children who can learn and thrive", "Communities that are stronger together", "Supporters who see the impact of their care"])}</div></div></div>
+<div class="col-lg-6" data-aos="fade-left"><div class="mv-card vision h-100"><i class="bi bi-eye mv-icon"></i><h2 class="h2">Vision Statement</h2><p class="fs-5 text-muted-pfa mb-3">{VISION}</p></div></div></div>
 <div class="row g-4 mt-4 align-items-center"><div class="col-lg-6" data-aos="fade-up">{media("about", "mission-vision-page", "Mission and Vision – Community Photo", 800, 560, "Wide image reflecting hope and community", "bi-sunrise")}</div>
 <div class="col-lg-6" data-aos="fade-up"><h2 class="section-title">Our Values in Practice</h2><div class="row g-4">{feature("bi-heart", "Compassion", "We lead with care for every person.")}{feature("bi-shield-check", "Integrity", "We aim to be honest and accountable.")}{feature("bi-people", "Partnership", "We serve best alongside others.")}{feature("bi-lightbulb", "Hope", "We believe in a brighter future.")}</div></div></div>
-{dev_note("The mission and vision wording above is draft copy written from the brief. Replace it with PFA’s approved statements in tools/pages_a.py (MISSION and VISION), then re-run the build.")}</div></section>'''
+{dev_note("PFA’s website publishes its mission but does not state a separate vision. Add the approved vision wording here when PFA provides it.")}</div></section>'''
     body += cta_band()
     page("mission-vision", "Mission & Vision | Passion For Asia", "Read the mission and vision of Passion For Asia: creating opportunities through education, care and community development for a hopeful future.", body, "about", crumbs=c)
 

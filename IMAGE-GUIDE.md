@@ -1,13 +1,12 @@
 # PFA image guide
 
-Every grey dashed placeholder on the site is listed here. To replace one, save the photo using the **exact file name** below (jpg, webp or png), then run `python3 tools/build.py`. The placeholder is swapped for a lazy-loaded `<img>` automatically.
+Image slots use matching local assets first, then the image-source mappings in `tools/lib.py`. PFA-hosted photos are loaded directly from pfaasia.org; Commons images are loaded from their credited source pages. All 100 image slots are listed below. Portraits for the staff, team and advisory pages still need verified PFA source files. To replace a placeholder, save the photo using the **exact file name** below (jpg, webp or png), then run `python3 tools/build.py`.
 
 Export at the stated size (or 2× for sharp screens), compress to WebP/JPEG under ~250 KB, and keep faces away from the edges because images are cropped with `object-fit: cover`.
 
 | File to add | Title | Size (px) | Purpose | Used on |
 |---|---|---|---|---|
 | `assets/images/about/about-pfa-organization.jpg` | About PFA – Organization Photo | 700 × 800 | Portrait photo of the PFA team or a community moment | about-pfa |
-| `assets/images/about/contact-map.jpg` | Office Location Map | 800 × 560 | Embed a map of the PFA office here | contact |
 | `assets/images/about/mission-vision-community.jpg` | Mission and Vision – Community | 600 × 480 | Supporting image for the mission and vision section | home |
 | `assets/images/about/mission-vision-page.jpg` | Mission and Vision – Community Photo | 800 × 560 | Wide image reflecting hope and community | mission-vision |
 | `assets/images/about/pfa-introduction-secondary.jpg` | PFA Community Moment | 400 × 400 | Secondary overlapping image | home |
@@ -87,12 +86,10 @@ Export at the stated size (or 2× for sharp screens), compress to WebP/JPEG unde
 | `assets/images/team/advisor-2.jpg` | PFA Advisor 2 | 600 × 700 | Portrait photo; face centred, plain or softly blurred background | advisory |
 | `assets/images/team/advisor-3.jpg` | PFA Advisor 3 | 600 × 700 | Portrait photo; face centred, plain or softly blurred background | advisory |
 | `assets/images/team/advisor-4.jpg` | PFA Advisor 4 | 600 × 700 | Portrait photo; face centred, plain or softly blurred background | advisory |
-| `assets/images/team/board-member-1.jpg` | Board of Directors Member 1 | 600 × 700 | Portrait photo; face centred, plain or softly blurred background | board |
-| `assets/images/team/board-member-2.jpg` | Board of Directors Member 2 | 600 × 700 | Portrait photo; face centred, plain or softly blurred background | board |
-| `assets/images/team/board-member-3.jpg` | Board of Directors Member 3 | 600 × 700 | Portrait photo; face centred, plain or softly blurred background | board |
-| `assets/images/team/board-member-4.jpg` | Board of Directors Member 4 | 600 × 700 | Portrait photo; face centred, plain or softly blurred background | board |
-| `assets/images/team/board-member-5.jpg` | Board of Directors Member 5 | 600 × 700 | Portrait photo; face centred, plain or softly blurred background | board |
-| `assets/images/team/board-member-6.jpg` | Board of Directors Member 6 | 600 × 700 | Portrait photo; face centred, plain or softly blurred background | board |
+| `assets/images/team/board-member-1.jpg` | Andrew Liggett, MI | 600 × 700 | Portrait photo; face centred, plain or softly blurred background | board |
+| `assets/images/team/board-member-2.jpg` | Narendra Bansal, MP | 600 × 700 | Portrait photo; face centred, plain or softly blurred background | board |
+| `assets/images/team/board-member-3.jpg` | Judy Wuckert, MI | 600 × 700 | Portrait photo; face centred, plain or softly blurred background | board |
+| `assets/images/team/board-member-4.jpg` | Kristen Bansal, MI | 600 × 700 | Portrait photo; face centred, plain or softly blurred background | board |
 | `assets/images/team/staff-member-1.jpg` | PFA Staff Member 1 | 600 × 700 | Portrait photo; face centred, plain or softly blurred background | our-staff |
 | `assets/images/team/staff-member-2.jpg` | PFA Staff Member 2 | 600 × 700 | Portrait photo; face centred, plain or softly blurred background | our-staff |
 | `assets/images/team/staff-member-3.jpg` | PFA Staff Member 3 | 600 × 700 | Portrait photo; face centred, plain or softly blurred background | our-staff |

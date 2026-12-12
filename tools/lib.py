@@ -57,11 +57,96 @@ SPONSOR_OTHER = [("pfa-india", "bi-geo-alt"), ("conference", "bi-people-fill"), 
 # ---------------------------------------------------------------- image placeholder registry
 IMAGES = {}
 
+# Prefer the current site's own photos for matching page slots. Remote PFA
+# assets are used only when no local photo exists in this checkout.
+PFA_IMAGE_BASE = "https://pfaasia.org/asset/img/"
+IMAGE_ALIASES = {
+    "about/pfa-organization-introduction": "about/about-us-main.png",
+    "about/pfa-introduction-secondary": "about/about-us-small.png",
+    "about/mission-vision-community": "about/mission-vission.png",
+    "about/mission-vision-page": "about/mission-vission.png",
+    "about/about-pfa-organization": PFA_IMAGE_BASE + "about.jpg",
+    "about/why-pfa-main": PFA_IMAGE_BASE + "about.jpg",
+    "children/children-education": "children/children-education.jpg",
+    "children/children-education-initiative": "children/children-education.jpg",
+    "children/overview-children-education": "children/children-education.jpg",
+    "children/orphan-sponsorship": "children/orphans.jpg",
+    "children/overview-orphans": "children/orphans.jpg",
+    "children/daycare-activities": "children/daycare.jpg",
+    "children/overview-daycare": "children/daycare.jpg",
+    "children/overview-project": "children/pfa-india.jpg",
+    "children/conference-meeting": "children/confrence-meeting.jpg",
+    "children/deploy-labourers": "children/deploye-labours.jpg",
+    "children/project-sponsorship": "children/pfa-india.jpg",
+    "children/sponsor-child-sponsorship": "children/sponsor-children.png",
+    "children/sponsor-children-education": "children/support-children.png",
+    "children/sponsor-orphans": "children/support-orphans.png",
+    "children/sponsor-daycare": "children/support-care.png",
+    "projects/pfa-india-community": PFA_IMAGE_BASE + "community.jpg",
+    "projects/conference-meeting": "children/confrence-meeting.jpg",
+    "projects/deploy-labourers": "children/deploye-labours.jpg",
+    "projects/prayer": "community/prayer.jpg",
+    "projects/volunteer-activities": "community/volunteer.jpg",
+    "projects/partnership": "community/partnership.jpg",
+    "projects/visit-india": "community/visit-india.jpg",
+    "projects/gallery-childrens-activities": PFA_IMAGE_BASE + "home3.jpg",
+    "projects/gallery-community-engagement": PFA_IMAGE_BASE + "community.jpg",
+    "projects/gallery-educational-initiatives": PFA_IMAGE_BASE + "training.jpg",
+    "projects/gallery-volunteer-service": PFA_IMAGE_BASE + "empower.jpg",
+    "projects/gallery-team-gathering": PFA_IMAGE_BASE + "gallery.jpg",
+    "projects/gallery-care-support": PFA_IMAGE_BASE + "gallery4.jpg",
+    "projects/news-story-1": PFA_IMAGE_BASE + "home3.jpg",
+    "projects/news-story-2": PFA_IMAGE_BASE + "training.jpg",
+    "projects/news-story-3": PFA_IMAGE_BASE + "gallery4.jpg",
+    "team/board-member-1": PFA_IMAGE_BASE + "director1.jpg",
+    "team/board-member-2": PFA_IMAGE_BASE + "director2.jpg",
+    "team/board-member-3": PFA_IMAGE_BASE + "director4.jpg",
+    "team/board-member-4": PFA_IMAGE_BASE + "director3.jpg",
+    "gifts/education-kit": "https://commons.wikimedia.org/wiki/Special:FilePath/School_Supplies.jpg?width=1200",
+    "gifts/school-bag-and-supplies": "https://commons.wikimedia.org/wiki/Special:FilePath/School_bags.jpg?width=1200",
+    "gifts/nutritious-meals": "https://commons.wikimedia.org/wiki/Special:FilePath/Rice.jpeg?width=1200",
+    "gifts/warm-clothing": "https://commons.wikimedia.org/wiki/Special:FilePath/Distribution_of_blankets.jpg?width=1200",
+    "gifts/hygiene-and-health-kit": "https://commons.wikimedia.org/wiki/Special:FilePath/An_Oxfam_hygiene_kit_(7550591314).jpg?width=1200",
+    "gifts/play-and-sports-kit": "https://commons.wikimedia.org/wiki/Special:FilePath/Football_in_India.jpg?width=1200",
+    "hero/pfa-hero-children-community": PFA_IMAGE_BASE + "home3.jpg",
+    "hero/pfa-hero-education": PFA_IMAGE_BASE + "home2.jpg",
+    "hero/pfa-hero-community": PFA_IMAGE_BASE + "home1.jpg",
+    "hero/cta-support": PFA_IMAGE_BASE + "home3.jpg",
+}
+
+PFA_BANNERS = {
+    "about-pfa": "about.jpg", "why-pfa": "home3.jpg",
+    "mission-vision": "home2.jpg", "prayer": "home1.jpg",
+    "volunteer": "home1.jpg", "partnership": "partnership.jpg",
+    "visit-india": "home1.jpg", "our-team": "home1.jpg",
+    "our-staff": "home1.jpg", "board": "home1.jpg",
+    "advisory": "home1.jpg", "children": "home3.jpg",
+    "children-education": "home2.jpg", "orphans": "home3.jpg",
+    "daycare": "home2.jpg", "project": "community.jpg",
+    "pfa-india": "community.jpg", "conference": "training.jpg",
+    "labourers": "community.jpg", "gifts": "home2.jpg",
+    "gift-details": "home2.jpg", "contact": "home1.jpg",
+    "donate": "home3.jpg", "donate-success": "home2.jpg",
+    "donate-failure": "home2.jpg", "updates": "home1.jpg",
+    "privacy": "home2.jpg", "terms": "home2.jpg",
+    "donation-policy": "home2.jpg",
+}
+
 def _find_real(folder, slug):
     for ext in ("webp", "jpg", "jpeg", "png"):
         p = os.path.join(ROOT, "assets", "images", folder, f"{slug}.{ext}")
         if os.path.exists(p):
             return f"assets/images/{folder}/{slug}.{ext}"
+    key = f"{folder}/{slug}"
+    alias = IMAGE_ALIASES.get(key)
+    if alias:
+        if alias.startswith(("https://", "http://")):
+            return alias
+        p = os.path.join(ROOT, "assets", "images", alias)
+        if os.path.exists(p):
+            return f"assets/images/{alias}"
+    if folder == "banners":
+        return PFA_IMAGE_BASE + PFA_BANNERS.get(slug, "home2.jpg")
     return None
 
 PENDING = []
@@ -77,6 +162,10 @@ def R(path=""):
     """Root-relative URL token; resolved to the right ../ depth when the page is written."""
     return "\x01" + path + "\x02"
 
+def IMG_SRC(path):
+    """Resolve local image paths relative to the current page; keep web URLs absolute."""
+    return path if path.startswith(("https://", "http://")) else R(path)
+
 def L(pid, anchor=""):
     return R(PAGES[pid]) + anchor
 
@@ -89,7 +178,7 @@ def ph(folder, slug, title, w, h, purpose, icon="bi-image", cls="", dark=False, 
     real = _find_real(folder, slug)
     ratio = f"{w} / {h}"
     if real:
-        return f'<div class="media {cls}" style="--ph-ratio:{ratio}"><img src="{R(real)}" alt="{esc(title)}" width="{w}" height="{h}" loading="lazy" decoding="async"></div>'
+        return f'<div class="media {cls}" style="--ph-ratio:{ratio}"><img src="{IMG_SRC(real)}" alt="{esc(title)}" width="{w}" height="{h}" loading="lazy" decoding="async"></div>'
     d = " ph-dark" if dark else ""
     small = " ph-sm" if w <= 700 and h <= 600 else ""
     return (f'<div class="img-ph{d}{small} {cls}" style="--ph-ratio:{ratio}" role="img" aria-label="Image placeholder: {esc(title)}, {w} by {h} pixels" data-image="{folder}/{slug}">'
@@ -177,9 +266,9 @@ def footer():
 <div class="col-lg-2 col-md-4 col-6"><h5>Get Involved</h5><ul class="footer-links">{g}</ul></div>
 <div class="col-lg-2 col-md-4 col-6"><h5>Sponsorship</h5><ul class="footer-links">{s}</ul></div>
 <div class="col-lg-2 col-md-12 col-6"><h5>Contact</h5><ul class="footer-contact">
-<li><i class="bi bi-geo-alt-fill" aria-hidden="true"></i><span class="footer-ph">[Address – to be added]</span></li>
-<li><i class="bi bi-envelope-fill" aria-hidden="true"></i><span class="footer-ph">[Email – to be added]</span></li>
-<li><i class="bi bi-telephone-fill" aria-hidden="true"></i><span class="footer-ph">[Phone – to be added]</span></li></ul>
+<li><i class="bi bi-geo-alt-fill" aria-hidden="true"></i><span>PO Box 108 N Maple Rd<br>Saline, Michigan 48176, USA</span></li>
+<li><i class="bi bi-envelope-fill" aria-hidden="true"></i><a href="mailto:info@pfaasia.org">info@pfaasia.org</a></li>
+<li><i class="bi bi-telephone-fill" aria-hidden="true"></i><a href="tel:+17346806352">+1 (734) 680-6352</a></li></ul>
 <a class="btn btn-pfa-red btn-sm mt-3" href="{L("contact")}">Contact us</a></div>
 </div></div></div>
 <div class="footer-bottom"><div class="container d-md-flex justify-content-between align-items-center gap-3">
@@ -201,7 +290,7 @@ def banner(h1, sub, crumbs, variant="", img_slug=None):
     slug = img_slug or CUR["page"]
     _register("banners", slug, f"Banner – {h1}", 1920, 450, "Wide page banner background (kept subtle behind the heading)", CUR["page"])
     real = _find_real("banners", slug)
-    bg = f'<div class="banner-bg"><img src="{R(real)}" alt="" width="1920" height="450"></div>' if real else ""
+    bg = f'<div class="banner-bg"><img src="{IMG_SRC(real)}" alt="" width="1920" height="450"></div>' if real else ""
     return f'''<section class="page-banner {variant}" aria-labelledby="page-title">{bg}<div class="container">
 <nav aria-label="Breadcrumb" class="reveal"><ol class="breadcrumb">{items}</ol></nav>
 <h1 id="page-title" class="reveal d1">{h1}</h1><p class="reveal d2">{sub}</p></div>
@@ -215,7 +304,7 @@ def section_head(eyebrow, title, lead="", center=True, dark=False):
 def cta_band(title="Your Support Can Make a Difference.", text="Join Passion For Asia in supporting meaningful initiatives and creating opportunities for a better future.", slug="cta-support"):
     _register("hero", slug, "Donation Banner – Children and Community", 1920, 600, "Full-width call-to-action background with dark overlay", CUR["page"])
     real = _find_real("hero", slug)
-    bg = f'<img src="{R(real)}" alt="" width="1920" height="600" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">' if real else '<div class="hero-ph"><span>[IMAGE: Donation Banner – Children and Community | 1920 × 600]</span></div>'
+    bg = f'<img src="{IMG_SRC(real)}" alt="" width="1920" height="600" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">' if real else '<div class="hero-ph"><span>[IMAGE: Donation Banner – Children and Community | 1920 × 600]</span></div>'
     return f'''<section class="cta-band section" aria-labelledby="cta-h"><div class="cta-bg" aria-hidden="true">{bg}</div><div class="container" data-aos="zoom-in">
 <span class="eyebrow light">Make a difference</span><h2 id="cta-h">{title}</h2><p class="section-lead mx-auto mb-4" style="color:rgba(255,255,255,.9)">{text}</p>
 <div class="d-flex flex-wrap gap-3 justify-content-center"><a class="btn btn-pfa-red btn-lg btn-shine" href="{L("donate")}"><i class="bi bi-heart-fill me-2"></i>Donate Now</a><a class="btn btn-outline-light-pfa btn-lg" href="{L("volunteer")}">Become a Volunteer</a></div></div></section>'''
