@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /pages/donate/success.html
+Disallow: /pages/donate/failure.html
+
+Sitemap: https://www.your-domain.example/sitemap.xml
